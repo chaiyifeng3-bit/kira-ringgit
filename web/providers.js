@@ -1,4 +1,4 @@
-import {coins, mint, identify, transfers} from './web/ledger.js';
+import {coins, mint, identify, transfers} from './ledger.js';
 const cache=new Map();
 async function cached(key,ttl,load){
   const old=cache.get(key);
@@ -8,7 +8,8 @@ async function cached(key,ttl,load){
   try{return await value;}catch(e){cache.delete(key);throw e;}
 }
 async function read(url, options={}) {
-  const r=await fetch(url,{...options,signal:AbortSignal.timeout(11500),redirect:'error'});
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),11500);
+  const r=await fetch(url,{...options,signal:ctrl.signal,redirect:'error'}).finally(()=>clearTimeout(timer));
   if(!r.ok) throw new Error('Provider unavailable');
   const json=await r.json();
   if(json.error) throw new Error('Unavailable');
@@ -38,7 +39,7 @@ export async function fetchMarket(env={}) {
 }
 
 export function makeRpc(env){
-  const url=env.SOLANA_RPC_URL||'https://api.mainnet-beta.solana.com';
+  const url=env.SOLANA_RPC_URL||'https://solana-rpc.publicnode.com';
   return async (method,...params)=>(await read(url,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})})).result;
 }

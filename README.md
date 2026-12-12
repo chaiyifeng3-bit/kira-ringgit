@@ -43,3 +43,5 @@ Only explicit top-level SOL and canonical SPL USDC transfers count. Kira checks 
 Public identifiers go to the server and RPC provider. Invoice inputs stay in the browser. Never enter private keys. Kira cannot sign or move funds.
 
 Built during Long Tail 2026 with AI assistance. Inter and Lucide license notices are in web/.
+
+If the server request fails, the browser can query CoinGecko and PublicNode directly with public, keyless requests. These providers then see the browser IP address.

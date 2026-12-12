@@ -88,7 +88,7 @@ function lookup(){
   openDialog('Look up payment','<p>Paste a Solana transaction signature for one receipt, or a wallet address to find incoming payments.</p><form id="form"><label for="key">'+inputHint+'</label><textarea id="key" required maxlength="94" rows="3" spellcheck="false" autocomplete="off" placeholder="Paste address or signature" autofocus></textarea>'+
     '<div id="error" role="alert"></div><button class="primary full" type="submit">'+I('Search')+'Find transfers</button></form>'+
     '<div class="exampleline">Try a real transaction '+btn('example',short(sample[0].sig),'textbtn')+'</div>'+
-    '<div class="helpnote">'+I('ShieldCheck',20)+'<span>Read-only. Public addresses go to a Solana RPC provider. Never enter a private key or seed phrase.</span></div>'+
+    '<div class="helpnote">'+I('ShieldCheck',20)+'<span>Read-only. Public addresses go to Solana RPC, directly from your browser if the server is busy. Never enter a private key or seed phrase.</span></div>'+
     '<p class="fine">Wallet search checks up to 12 recent transactions over 30 days, including up to three USDC accounts. Use a signature for older transfers.</p>','lookup');
   $('#form').onsubmit=async e=>{
     e.preventDefault();const key=$('#key').value.trim(),err=$('#error'),submit=$('#form [type=submit]');
@@ -102,9 +102,14 @@ function lookup(){
         if(!res.ok)throw Error();
         data=await res.json();
       }catch{
+        try{
+          const {lookup,makeRpc}=await import('./providers.js');
+          data=await lookup(key,makeRpc({}));
+        }catch{
         const saved=sample.filter(r=>r.sig===key);
         if(!saved.length)throw Error();
         data={rows:saved,offline:true};
+        }
       }
       if(!modal.open||!err.isConnected)return;
       if(!data.rows.length&&!data.checked&&!data.partial&&kind==='signature'){err.textContent='No finalized transaction found. Check the signature and try again.';return;}
@@ -162,9 +167,12 @@ async function refresh(user=false){
   if(refreshing)return;
   refreshing=true;
   try{
+    let data;
+    try{
     const r=await fetch('/api/prices',{signal:AbortSignal.timeout(17000)});
     if(!r.ok)throw Error();
-    const data=await r.json();
+    data=await r.json();
+    }catch{data=await (await import("./providers.js")).fetchMarket();}
     for(const c of ['SOL','USDC']) {
       if(!data[c]?.length||data[c].at(-1)[0]<market[c].at(-1)[0])throw Error();
     }

@@ -6,7 +6,7 @@ for(const f of readdirSync('web')){
   if(!mime[f.split('.').at(-1)])throw Error('Unexpected asset '+f);
   assets['/'+f]=[mime[f.split('.').at(-1)],read('web/'+f).toString('base64')];
 }
-const source=read('web/ledger.js','utf8')+'\n'+read('api.mjs','utf8').replace(/^import .*\n/,'');
+const source=read('web/ledger.js','utf8')+'\n'+read('web/providers.js','utf8').replace(/^import .*\n/,'');
 mkdirSync('dist/server',{recursive:true});
 writeFileSync('dist/server/index.js',source.replace(/^export /gm,'')+'\nconst assets='+JSON.stringify(assets)+';\n'+`
 export default {async fetch(request,env){

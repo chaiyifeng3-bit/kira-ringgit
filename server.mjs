@@ -1,6 +1,6 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
-import {api} from './api.mjs';
+import {api} from './web/providers.js';
 const mime={js:'text/javascript',css:'text/css',html:'text/html',svg:'image/svg+xml',json:'application/json',woff2:'font/woff2',txt:'text/plain'};
 const server=createServer(async(req,res)=>{
   try{
