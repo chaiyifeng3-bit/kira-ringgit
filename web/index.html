@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075449"><meta name="description" content="Read-only Solana payment receipts in Malaysian ringgit. Compare the MYR value of SOL and USDC transfers then and now.">
+<link rel="icon" href="/mark.svg"><link rel="preload" as="font" href="/inter.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css">
+<title>Kira · Solana payments in ringgit</title>
+</head>
+<body>
+<header><div class="wrap bar"><a href="#payments" class="brand"><img src="mark.svg" width="38" height="38" alt="">Kira</a>
+<nav aria-label="Main"><a href="#payments" data-page="payments">Payments</a><a href="#calculator" data-page="calculator">Calculator</a></nav>
+<button class="help plain" data-do="help"><span data-icon="CircleHelp"></span>How it works</button></div></header>
+<main class="wrap" id="main"><p class="muted">Loading payment records…</p></main>
+<footer class="wrap"><span>Prices in MYR · Times in Malaysia (UTC+8)</span><a href="https://www.coingecko.com/en/api/" target="_blank" rel="noreferrer">Powered by CoinGecko API</a></footer>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog><div id="notice" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body></html>
